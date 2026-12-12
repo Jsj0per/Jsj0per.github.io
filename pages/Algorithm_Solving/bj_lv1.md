@@ -835,7 +835,7 @@ ruby에서는 하나씩 받아서 넣어야할 때는 to_변수 이렇게 붙여
 
 #### 문제 링크
 
-[Baekjoon 5597](https://acmicpc.net/problem/1264)
+[Baekjoon 1264](https://acmicpc.net/problem/1264)
 
 [답안 링크](https://acmicpc.net/source/105437645)
 
@@ -864,7 +864,7 @@ end
 
 #### 풀이 과정에 대한 사담
 
-백준 재활활동중.
+백준 재활활동중.  
 그냥 간단한 반복문을 활용한 문제.
 
 ---
@@ -875,7 +875,7 @@ end
 
 #### 문제 링크
 
-[Baekjoon 5597](https://acmicpc.net/problem/1284)
+[Baekjoon 1284](https://acmicpc.net/problem/1284)
 
 [답안 링크](https://acmicpc.net/source/105437718)
 
@@ -909,8 +909,63 @@ end
 
 #### 풀이 과정에 대한 사담
 
-백준 재활활동중.
+백준 재활활동중.  
 그냥 간단한 반복문을 활용한 문제.
 
 ---
+
+## BaekJ Brz) 1864. 문어 숫자
+
+[Top Page](#)
+
+#### 문제 링크
+
+[Baekjoon 1864](https://acmicpc.net/problem/1864)
+
+[답안 링크](https://acmicpc.net/source/105438039)
+
+#### 풀이 언어
+
+Ruby
+
+#### 답안 코드
+
+```ruby
+octopus_hash = { "-" => 0, "\\" => 1, "(" => 2, "@" => 3, "?" => 4, ">" => 5, "&" => 6, "%" => 7, "/" => -1}
+loop do
+    testcase = gets.chomp
+    break if testcase == "#"
+
+    # 10진수 변환된 숫자
+    octopus = 0
+    
+    # 8진수 카운트
+    octal_cnt = 1
+
+    # 뒤에서 부터 검사
+    reversed_word = testcase.reverse
+
+    # 8^0을 먼저 처리
+    octopus = octopus_hash[reversed_word[0]]
+
+    # 이후 먼저 처리한 부분을 제외하고 나머지 부분을 8진수법에 따라 10진수로 변환
+    if reversed_word.length >= 2
+        for i in reversed_word.chars.drop(1)
+            octopus += octopus_hash[i] * ( 8 ** octal_cnt )
+            octal_cnt +=1
+        end
+    end
+
+    # 값 출력
+    puts "#{octopus}"
+end
+```
+
+#### 풀이 과정에 대한 사담
+
+백준 재활활동중.  
+루비의 hash 기능을 이용하여 8진수 구현.
+
+---
+
 

@@ -829,3 +829,88 @@ ruby에서는 하나씩 받아서 넣어야할 때는 to_변수 이렇게 붙여
 
 ---
 
+## BaekJ Brz) 1264. 모음의 개수
+
+[Top Page](#)
+
+#### 문제 링크
+
+[Baekjoon 5597](https://acmicpc.net/problem/1264)
+
+[답안 링크](https://acmicpc.net/source/105437645)
+
+#### 풀이 언어
+
+Ruby
+
+#### 답안 코드
+
+```ruby
+vowellist = ["a","e","i","o","u","A","E","I","O","U"]
+loop do
+    testcase = gets.chomp
+    break if testcase == "#"
+    vowelcnt = 0
+    
+    for i in testcase.chars
+        if vowellist.include?(i)
+            vowelcnt += 1
+        end
+    end
+
+    puts "#{vowelcnt}"
+end
+```
+
+#### 풀이 과정에 대한 사담
+
+백준 재활활동중.
+그냥 간단한 반복문을 활용한 문제.
+
+---
+
+## BaekJ Brz) 1284. 집 주소
+
+[Top Page](#)
+
+#### 문제 링크
+
+[Baekjoon 5597](https://acmicpc.net/problem/1284)
+
+[답안 링크](https://acmicpc.net/source/105437718)
+
+#### 풀이 언어
+
+Ruby
+
+#### 답안 코드
+
+```ruby
+loop do
+    testcase = gets.chomp
+    break if testcase == "0"
+    adress_cnt = 0
+    
+    for i in testcase.chars
+        adress_cnt += 1
+        if i.include?("1")
+            adress_cnt += 2
+        elsif i.include?("0")
+            adress_cnt += 4
+        else
+            adress_cnt += 3
+        end
+    end
+    
+    adress_cnt += 1
+    puts "#{adress_cnt}"
+end
+```
+
+#### 풀이 과정에 대한 사담
+
+백준 재활활동중.
+그냥 간단한 반복문을 활용한 문제.
+
+---
+
